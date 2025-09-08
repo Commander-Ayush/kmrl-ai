@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kochi Metro - Train Management Dashboard</title>
+    <link rel="stylesheet" href="index.css">
+</head>
+
+<body>
+    <div class="header">
+        <div class="logo">
+            <div class="metro-icon">M</div>
+            <h1>Kochi Metro Rail Limited</h1>
+        </div>
+        <div class="user-info">
+            <span>Welcome, Train Administrator</span>
+            <div class="status-indicator status-good"></div>
+            <span>System Online</span>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="alert-banner">
+            🚨 CRITICAL ALERT: 7 trains have expired fitness certificates and require immediate attention!
+        </div>
+
+        <div class="dashboard-grid">
+            <!-- Fitness Certificates Card -->
+            <div class="card">
+                <h3>
+                    <span class="status-indicator status-critical"></span>
+                    Fitness Certificates Status
+                </h3>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-number" style="color: #ff4757;">7</div>
+                        <div class="stat-label">Expired</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" style="color: #ffa502;">3</div>
+                        <div class="stat-label">Expiring Soon</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" style="color: #2ed573;">15</div>
+                        <div class="stat-label">Valid</div>
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <canvas id="fitnessChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Maintenance Job Cards -->
+            <div class="card">
+                <h3>
+                    <span class="status-indicator status-warning"></span>
+                    Maintenance Job Cards
+                </h3>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-number" style="color: #ff4757;">7</div>
+                        <div class="stat-label">Open (Pending)</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" style="color: #2ed573;">18</div>
+                        <div class="stat-label">Closed (Ready)</div>
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <canvas id="jobCardChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Branding Commitments -->
+            <div class="card">
+                <h3>
+                    <span class="status-indicator status-good"></span>
+                    Branding Priority Distribution
+                </h3>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-number" style="color: #ff4757;">8</div>
+                        <div class="stat-label">High Priority</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" style="color: #ffa502;">6</div>
+                        <div class="stat-label">Medium</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" style="color: #2ed573;">7</div>
+                        <div class="stat-label">Low</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" style="color: #666;">4</div>
+                        <div class="stat-label">None</div>
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <canvas id="brandingChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Mileage Balancing -->
+            <div class="card">
+                <h3>
+                    <span class="status-indicator status-warning"></span>
+                    Fleet Mileage Distribution
+                </h3>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-number">87.2k</div>
+                        <div class="stat-label">Average km</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">120k</div>
+                        <div class="stat-label">Highest</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">29k</div>
+                        <div class="stat-label">Lowest</div>
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <canvas id="mileageChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Cleaning & Manpower -->
+            <div class="card">
+                <h3>
+                    <span class="status-indicator status-good"></span>
+                    Cleaning Status & Manpower
+                </h3>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-number" style="color: #ffa502;">14</div>
+                        <div class="stat-label">In Process</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" style="color: #2ed573;">11</div>
+                        <div class="stat-label">Available</div>
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <canvas id="cleaningChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Stabling Position -->
+            <div class="card">
+                <h3>
+                    <span class="status-indicator status-good"></span>
+                    Current Stabling Positions
+                </h3>
+                <table class="stabling-table">
+                    <thead>
+                        <tr>
+                            <th>Bay</th>
+                            <th>Trains</th>
+                            <th>Capacity</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Bay 1</td>
+                            <td>Train_10, Train_16</td>
+                            <td>2/3</td>
+                            <td><span class="badge badge-available">Available</span></td>
+                        </tr>
+                        <tr>
+                            <td>Bay 2</td>
+                            <td>Train_11, Train_20</td>
+                            <td>2/3</td>
+                            <td><span class="badge badge-available">Available</span></td>
+                        </tr>
+                        <tr>
+                            <td>Bay 3</td>
+                            <td>Train_04, Train_18</td>
+                            <td>2/3</td>
+                            <td><span class="badge badge-available">Available</span></td>
+                        </tr>
+                        <tr>
+                            <td>Bay 4</td>
+                            <td>Train_06, Train_14, Train_24</td>
+                            <td>3/3</td>
+                            <td><span class="badge badge-occupied">Full</span></td>
+                        </tr>
+                        <tr>
+                            <td>Bay 5</td>
+                            <td>Train_03, Train_05, Train_22</td>
+                            <td>3/3</td>
+                            <td><span class="badge badge-occupied">Full</span></td>
+                        </tr>
+                        <tr>
+                            <td>Bay 6</td>
+                            <td>Train_12, Train_21</td>
+                            <td>2/3</td>
+                            <td><span class="badge badge-available">Available</span></td>
+                        </tr>
+                        <tr>
+                            <td>Bay 7</td>
+                            <td>Train_09, Train_17</td>
+                            <td>2/3</td>
+                            <td><span class="badge badge-available">Available</span></td>
+                        </tr>
+                        <tr>
+                            <td>Bay 8</td>
+                            <td>Train_08, Train_19</td>
+                            <td>2/3</td>
+                            <td><span class="badge badge-available">Available</span></td>
+                        </tr>
+                        <tr>
+                            <td>Bay 9</td>
+                            <td>Train_07, Train_15, Train_25</td>
+                            <td>3/3</td>
+                            <td><span class="badge badge-occupied">Full</span></td>
+                        </tr>
+                        <tr>
+                            <td>Bay 10</td>
+                            <td>Train_01, Train_02, Train_13, Train_23</td>
+                            <td>4/4</td>
+                            <td><span class="badge badge-occupied">Full</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+
+</body>
+<script src=index.js></script>
+
+</html>
